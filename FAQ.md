@@ -10,20 +10,34 @@ If your laptop is more than 5 years old, it's internal Bluetooth interface may b
 
 ### Will it work with external Bluetooth USB dongle?
 
-Most Bluetooth 4 dongles manufactured by various vendors are in fact based on Cambridge Silicon Radio CSR8510. 
+
+1. __Cambridge Silicon Radio CSR8510: NO__.
+Most Bluetooth 4 dongles sold by various vendors are in fact based on CSR8510. 
 Despite the dongle is Bluetooth 4, unfortunately for some reason it is not supported by Microsoft Windows for the job (BLE "peripheral" role).
-If you find any dongle that works, please let us know.
+
+2. __Realtek 8761B : YES__.
+Thanks for the report to [Robin Fassina-Moschini](https://twitter.com/FassinaRobin):
+<i>"It's a cheap fake dongle 5.0 from Amazon (for example: https://smile.amazon.de/dp/B08CV5WBMG/). 
+Just pass the USB to the VM, it's plug and play under Windows 10"</i>. 
+
+
+If you find any other dongle that works, please let us know.
+
 
 ### Will it work in virtual machine?
 
 In most cases unfortuanately no:
 
  * does not work for sharing Bluetooth with host operating system (if you figure it out, let us know!)
- * does not work with standard CSR8510 dongle connected via USB (see above)
+ * does not work with most common CSR8510 dongle connected via USB (see above)
 
-It has been confirmed working with laptop's internal Bluetooth adapter connected via USB (for example Lenovo Thinkpad X1 Carbon 7) as opposed via PCI.
+It has been confirmed working:
+
+* with laptop's internal Bluetooth adapter connected via USB (for example Lenovo Thinkpad X1 Carbon 7) as opposed via PCI.
 In such case it is possible to setup direct USB passthrough to the internal Bluetooth adapter for guest virtual machine.
 Thank you [Gerhard Klostermeier (ikarus23)](https://github.com/ikarus23/) for reporting it.
+* with Realtek 8761B USB dongle (see above)
+
 
 
 ### I got "Sorry, there is no Bluetooth adapter..." error
@@ -46,14 +60,14 @@ Ad 1.
 
 Ad 2.
 
-Your adapter may be an older model which does not support Bluetooth 4. Please try with a different system.
+Your adapter may be an older model which does not support Bluetooth 4. Please try with a different system, or with a supported USB dongle.
 
 In some cases, even if the adapter is Bluetooth 4 compatible, it is unfortunately not supported by Windows.
 The functionality depends on Microsoft Windows Bluetooth Low Energy internal API, and it is beyond our reach to debug why specific adapter does not work.
 
 To confirm that the problem is general and not related just to BLE HackMe application, please install Microsoft's own "Bluetooth LE Explorer", which also uses the same functionality:
 
-[https://www.microsoft.com/en-us/p/bluetooth-le-explorer/9n0ztkf1qd98](https://www.microsoft.com/en-us/p/bluetooth-le-explorer/9n0ztkf1qd98)
+[https://microsoft.com/store/apps/9n0ztkf1qd98](https://microsoft.com/store/apps/9n0ztkf1qd98)
 
 Try the "Virtual Peripheral" option. If it fails with "Peripheral role is not supported on this device" error, then the problem is generic and there's not much we can do about it.
 If the "Virtual Peripheral" works in Bluetooth LE Explorer, but HackMe fails - please [file an issue](https://github.com/smartlockpicking/BLE_HackMe/issues) with the details. 
@@ -96,7 +110,10 @@ According to [documentation](https://docs.microsoft.com/en-us/uwp/api/windows.de
 
 In practice, your system's Windows "BLE beacon" advertisement (that uses the same resource) has higher priority. 
 As a result, you will mostly see the Windows advertisement (nRF Connect shows Windows logo icon by it), and the HackMe advertisement will just "glitch" for a short amount of time.
-In order to "catch" it to investigate its details in nRF Connect, you can try to sto scanning at the right moment.
+In order to "catch" it to investigate its details in nRF Connect, you can try to stop scanning at the right moment.
+
+As a workaround, you can also temporarily turn off in your system functionality responsible for sending Windows beacons. Open Settings -> Shared experiences, and turn off "Nearby sharing" and "Share across devices".
+
 
 You can also try to switch simulated device to a different one (go to another task and back again). There is a chance next time the HackMe device simulation will have slightly higher priority. 
 
@@ -107,6 +124,11 @@ In some cases, especially after some inactivity, the BLE HackMe simulated device
 Try switching to a task simulating a different device (for example from light bulb to smart lock).
 The application may crash during this process, so you may need to restart it (to be fixed).
 
+### The simulated device does not respond via BLE any more
+
+The device simulation may have changed after you progressed to a next task.
+Try disconnecting from the BLE device, scanning and connecting again. The new simulated device should be visible at a new address (MAC).
+If this still does not help, try to restart the HackMe application, and your Android phone with nRF Connect.
 
 ### What are the types of simulated devices?
 
@@ -119,12 +141,12 @@ Currently application simulates:
 
 The device simulation is automatically updated after switching to specific task.
 
+### I got an error: "There was a communication issue. As a temporary workaround, please try pairing the device with Windows first"
 
-### The simulated device does not respond via BLE any more
+Despite HackMe BLE characteristics protection level is defined as "plain" (no pairing required), in some systems attempts to access such characteristic end with error. It is most likely a bug in Microsoft Windows, Bluetooth hardware abstraction layer or adapter's driver.
+As a workaround, please pair manually your mobile phone with the laptop running BLE HackMe. 
 
-The device simulation may have changed after you progressed to a next task.
-Try disconnecting from the BLE device, scanning and connecting again. The new simulated device should be visible at a new address (MAC).
-If this still does not help, try to restart the HackMe application, and your Android phone with nRF Connect.
+Thank you [Gerhard Klostermeier (ikarus23)](https://github.com/ikarus23/) for first reporting and debugging it, and [Konstantinos Xynos (kxynos)](https://github.com/kxynos) for a workaround patch.
 
 
 ### My system seems to advertise 3 separate devices
