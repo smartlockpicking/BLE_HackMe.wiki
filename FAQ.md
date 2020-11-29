@@ -20,6 +20,9 @@ Thanks for the report to [Robin Fassina-Moschini](https://twitter.com/FassinaRob
 <i>"It's a cheap fake dongle 5.0 from Amazon (for example: https://smile.amazon.de/dp/B08CV5WBMG/). 
 Just pass the USB to the VM, it's plug and play under Windows 10"</i>. 
 
+3. __Asus usb-bt400 (broadcom BCM20702) : NO__.
+Thanks for the report to [Robin Fassina-Moschini](https://twitter.com/FassinaRobin).
+
 
 If you find any other dongle that works, please let us know.
 
@@ -143,7 +146,7 @@ The device simulation is automatically updated after switching to specific task.
 
 ### I got an error: "There was a communication issue. As a temporary workaround, please try pairing the device with Windows first"
 
-Despite HackMe BLE characteristics protection level is defined as "plain" (no pairing required), in some systems attempts to access such characteristic end with error. It is most likely a bug in Microsoft Windows, Bluetooth hardware abstraction layer or adapter's driver.
+Despite HackMe BLE characteristics protection level is defined as "plain" (no pairing required), in some systems any attempt to access such characteristic ends with an error. It is most likely a bug in Microsoft Windows, Bluetooth hardware abstraction layer or adapter's driver.
 As a workaround, please pair manually your mobile phone with the laptop running BLE HackMe. 
 
 Thank you [Gerhard Klostermeier (ikarus23)](https://github.com/ikarus23/) for first reporting and debugging it, and [Konstantinos Xynos (kxynos)](https://github.com/kxynos) for a workaround patch.
