@@ -4,8 +4,11 @@
 
 ### Will it work on my computer?
 
-The application is designed to work on a standard Windows 10 laptop with integrated Bluetooth 4 interface (majority of current systems).
-If your laptop is more than 5 years old, it's internal Bluetooth interface may be unsupported, but it is worth trying anyway.
+The application is designed to work on a standard Windows 10 (version at least 1803) laptop with integrated Bluetooth 4 interface (majority of current systems). If your laptop is more than 5 years old, it's internal Bluetooth interface may be unsupported, but it is worth trying anyway.
+
+### Will it work on older Windows system (8, 8.1, older 10 versions)?
+
+No. The features used by BLE HackMe application have been introduced in recent Windows 10 versions, and are not available in earlier systems. You need to have Windows 10 version at least "1803".
 
 
 ### Will it work with external Bluetooth USB dongle?
