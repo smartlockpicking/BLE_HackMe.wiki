@@ -18,13 +18,17 @@ No. The features used by BLE HackMe application have been introduced in recent W
 Most Bluetooth 4 dongles sold by various vendors are in fact based on CSR8510. 
 Despite the dongle is Bluetooth 4, unfortunately for some reason it is not supported by Microsoft Windows for the job (BLE "peripheral" role).
 
-2. __Realtek 8761B : YES__.
-Thanks for the report to [Robin Fassina-Moschini](https://twitter.com/FassinaRobin):
-<i>"It's a cheap fake dongle 5.0 from Amazon (for example: https://smile.amazon.de/dp/B08CV5WBMG/). 
-Just pass the USB to the VM, it's plug and play under Windows 10"</i>. 
-
-3. __Asus usb-bt400 (broadcom BCM20702) : NO__.
+2. __Asus usb-bt400 (broadcom BCM20702) : NO__.
 Thanks for the report to [Robin Fassina-Moschini](https://twitter.com/FassinaRobin).
+
+3. __Realtek 8761B : YES__.
+
+    1. <i>"It's a cheap fake dongle 5.0 from Amazon (for example: https://smile.amazon.de/dp/B08CV5WBMG/). 
+Just pass the USB to the VM, it's plug and play under Windows 10"</i>. 
+Thanks for the report to [Robin Fassina-Moschini](https://twitter.com/FassinaRobin):
+
+     2. __Asus USB-BT500 (Realtek 8761B)__.
+       Thanks for the report to Stef van Dop: https://twitter.com/Stef_van_Dop/status/1358097155236515842
 
 
 If you find any other dongle that works, please let us know.
